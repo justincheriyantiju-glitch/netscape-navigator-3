@@ -3,263 +3,2024 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#008080">
 <title>Netscape Navigator 3.0</title>
+
 <style>
-:root{--face:#c0c0c0;--hi:#fff;--sh:#808080;--dk:#404040;--navy:#000080}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:#008080;font:12px Arial,Helvetica,sans-serif;color:#000;display:flex;flex-direction:column;user-select:none}
-.win{flex:1;display:flex;flex-direction:column;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);min-height:0;max-width:1400px;width:100%;margin:0 auto}
-.title{background:linear-gradient(90deg,var(--navy),#1084d0);color:#fff;font-weight:bold;padding:3px 4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.title span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wb{display:flex;gap:2px}.wb i{width:16px;height:14px;background:var(--face);color:#000;font:bold 10px/12px Arial;text-align:center;border:1px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);font-style:normal}
-.menubar{display:flex;flex-wrap:wrap;padding:1px 2px;border-bottom:1px solid var(--sh);position:relative}
-.menubar>div{padding:3px 8px;cursor:default;position:relative}
-.menubar>div.open,.menubar>div:hover{background:var(--navy);color:#fff}
-.dd{position:absolute;left:0;top:100%;background:var(--face);color:#000;min-width:200px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);z-index:50;padding:2px;display:none;max-height:70vh;overflow:auto}
-.open>.dd{display:block}
-.dd div{padding:4px 18px;white-space:nowrap}.dd div:hover{background:var(--navy);color:#fff}.dd hr{border:0;border-top:1px solid var(--sh);border-bottom:1px solid var(--hi);margin:3px 0}
-.top{display:flex;align-items:stretch;border-bottom:1px solid var(--sh)}
-.tools{flex:1;display:flex;flex-wrap:wrap;gap:2px;padding:4px}
-.tb{width:56px;height:46px;background:var(--face);border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-size:11px;padding:0;color:#000}
-.tb b{font-size:19px;line-height:20px;font-weight:normal}
-.tb:hover:not(:disabled){border-color:var(--hi) var(--dk) var(--dk) var(--hi)}
-.tb:active:not(:disabled){border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
-.tb:disabled{color:var(--sh)}.tb:disabled b{filter:grayscale(1) opacity(.4)}
-#throb{width:56px;margin:4px;background:#000;border:2px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);color:#fff;font:bold 34px Georgia,serif;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;position:relative;flex:none}
-#throb.go{animation:pulse .5s steps(2) infinite}
-#throb::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 75% 60%,#8cf 0 1px,transparent 2px),radial-gradient(circle at 45% 85%,#fff 0 1px,transparent 2px);opacity:.8}
-@keyframes pulse{0%{color:#6cf;background:#001060}100%{color:#fff;background:#300060}}
-.loc{display:flex;align-items:center;gap:6px;padding:4px 6px;border-bottom:1px solid var(--sh)}
-.loc label{font-weight:bold}
-.loc input{flex:1;min-width:0;height:24px;border:2px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);background:#fff;padding:2px 4px;font:13px Arial;user-select:text}
-.dir{display:flex;gap:3px;padding:4px 6px;border-bottom:2px solid var(--sh);overflow-x:auto}
-.dir button,.btn{font:12px Arial;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);padding:3px 10px;cursor:pointer;white-space:nowrap;color:#000}
-.dir button:active,.btn:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
-.view{flex:1;min-height:0;background:#fff;border:2px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);margin:3px;position:relative}
-iframe{width:100%;height:100%;border:0;background:#fff;display:block}
-.status{display:flex;align-items:center;gap:6px;padding:2px 4px 3px;height:24px}
-.prog{width:140px;height:16px;border:1px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);flex:none;position:relative;background:var(--face)}
-.prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--navy)}
-#msg{flex:1;min-width:0;border:1px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);height:18px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.key{width:22px;text-align:center}
-@media(max-width:640px){.tb{width:44px;height:42px;font-size:9px}.tb b{font-size:16px}#throb{width:44px;font-size:26px}.prog{width:60px}.loc label{display:none}.menubar>div{padding:3px 6px}}
+:root {
+  --face:#c0c0c0;
+  --white:#fff;
+  --shadow:#808080;
+  --dark:#404040;
+  --navy:#000080;
+}
+
+* { box-sizing:border-box; }
+
+html,body {
+  width:100%;
+  height:100%;
+  margin:0;
+}
+
+body {
+  background:#008080;
+  color:#000;
+  font:12px Arial,Helvetica,sans-serif;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  user-select:none;
+}
+
+.win {
+  width:100%;
+  max-width:1400px;
+  flex:1;
+  min-height:0;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  background:var(--face);
+  border:2px solid;
+  border-color:var(--white) var(--dark) var(--dark) var(--white);
+}
+
+.title {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:3px 5px;
+  color:white;
+  font-weight:bold;
+  background:linear-gradient(90deg,#000080,#1084d0);
+}
+
+.title span {
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.wb {
+  display:flex;
+  gap:3px;
+  flex:none;
+}
+
+.wb i {
+  width:17px;
+  height:15px;
+  background:var(--face);
+  border:1px solid;
+  border-color:var(--white) var(--dark) var(--dark) var(--white);
+  font-style:normal;
+  font-weight:bold;
+  text-align:center;
+}
+
+.menubar {
+  display:flex;
+  flex-wrap:wrap;
+  padding:1px 2px;
+  border-bottom:1px solid var(--shadow);
+  position:relative;
+  z-index:20;
+}
+
+.menubar>div {
+  position:relative;
+  padding:4px 9px;
+  cursor:default;
+}
+
+.menubar>div:hover,
+.menubar>div.open {
+  background:var(--navy);
+  color:white;
+}
+
+.dd {
+  display:none;
+  position:absolute;
+  left:0;
+  top:100%;
+  min-width:205px;
+  max-height:70vh;
+  overflow:auto;
+  padding:3px;
+  background:var(--face);
+  color:#000;
+  border:2px solid;
+  border-color:var(--white) var(--dark) var(--dark) var(--white);
+  box-shadow:2px 2px 0 #000;
+}
+
+.open>.dd { display:block; }
+
+.dd div {
+  padding:5px 18px;
+  white-space:nowrap;
+  cursor:default;
+}
+
+.dd div:hover {
+  background:var(--navy);
+  color:white;
+}
+
+.dd hr {
+  border:0;
+  border-top:1px solid var(--shadow);
+  border-bottom:1px solid var(--white);
+  margin:4px 0;
+}
+
+.top {
+  display:flex;
+  align-items:stretch;
+  border-bottom:1px solid var(--shadow);
+}
+
+.tools {
+  flex:1;
+  display:flex;
+  flex-wrap:wrap;
+  gap:2px;
+  padding:4px;
+}
+
+.tb {
+  width:56px;
+  height:46px;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  color:#000;
+  background:var(--face);
+  border:1px solid transparent;
+  font:11px Arial;
+  cursor:pointer;
+}
+
+.tb b {
+  font-size:21px;
+  line-height:22px;
+  font-weight:normal;
+}
+
+.tb:hover:not(:disabled) {
+  border-color:var(--white) var(--dark) var(--dark) var(--white);
+}
+
+.tb:active:not(:disabled) {
+  border-color:var(--dark) var(--white) var(--white) var(--dark);
+}
+
+.tb:disabled {
+  color:var(--shadow);
+}
+
+#throb {
+  width:58px;
+  margin:4px;
+  flex:none;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:#000;
+  color:white;
+  border:3px solid;
+  border-color:var(--dark) var(--white) var(--white) var(--dark);
+  font:bold 38px Georgia,serif;
+  cursor:pointer;
+}
+
+#throb.go {
+  animation:pulse .5s steps(2) infinite;
+}
+
+#throb::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 30%,white 0 1px,transparent 2px),
+    radial-gradient(circle at 75% 60%,#8cf 0 1px,transparent 2px),
+    radial-gradient(circle at 45% 85%,white 0 1px,transparent 2px);
+}
+
+@keyframes pulse {
+  0% { color:#6cf;background:#001060; }
+  100% { color:white;background:#300060; }
+}
+
+.loc {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 6px;
+  border-bottom:1px solid var(--shadow);
+}
+
+.loc label { font-weight:bold; }
+
+.loc input {
+  flex:1;
+  min-width:0;
+  height:27px;
+  padding:3px 6px;
+  background:white;
+  border:2px solid;
+  border-color:var(--dark) var(--white) var(--white) var(--dark);
+  font:14px Arial;
+  user-select:text;
+}
+
+.dir {
+  display:flex;
+  gap:4px;
+  padding:4px 6px;
+  overflow-x:auto;
+  border-bottom:2px solid var(--shadow);
+  scrollbar-width:thin;
+}
+
+.dir button,.btn {
+  padding:4px 10px;
+  white-space:nowrap;
+  color:black;
+  background:var(--face);
+  border:2px solid;
+  border-color:var(--white) var(--dark) var(--dark) var(--white);
+  font:12px Arial;
+  cursor:pointer;
+}
+
+.dir button:active,.btn:active {
+  border-color:var(--dark) var(--white) var(--white) var(--dark);
+}
+
+.view {
+  flex:1;
+  min-height:0;
+  margin:3px;
+  position:relative;
+  background:white;
+  border:2px solid;
+  border-color:var(--dark) var(--white) var(--white) var(--dark);
+}
+
+iframe {
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+  background:white;
+}
+
+.status {
+  height:25px;
+  flex:none;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:3px 4px;
+}
+
+.key {
+  width:22px;
+  text-align:center;
+}
+
+#msg {
+  height:18px;
+  min-width:0;
+  flex:1;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  padding:1px 5px;
+  border:1px solid;
+  border-color:var(--dark) var(--white) var(--white) var(--dark);
+}
+
+.prog {
+  width:120px;
+  height:16px;
+  flex:none;
+  position:relative;
+  background:var(--face);
+  border:1px solid;
+  border-color:var(--dark) var(--white) var(--white) var(--dark);
+}
+
+.prog i {
+  position:absolute;
+  inset:0 auto 0 0;
+  width:0;
+  background:var(--navy);
+}
+
+@media(max-width:640px) {
+  .tb {
+    width:43px;
+    height:42px;
+    font-size:9px;
+  }
+
+  .tb b { font-size:17px; }
+
+  #throb {
+    width:45px;
+    font-size:27px;
+  }
+
+  .prog { width:55px; }
+
+  .loc label { display:none; }
+
+  .menubar>div { padding:4px 6px; }
+}
+
+@media(max-width:380px) {
+  .dir button { padding:4px 7px; }
+  .tools { gap:1px; }
+}
 </style>
 </head>
+
 <body>
+
 <div class="win">
-  <div class="title"><span id="ttl">Netscape - [Welcome to Netscape]</span><div class="wb"><i>_</i><i>□</i><i>×</i></div></div>
+
+  <div class="title">
+    <span id="ttl">Netscape - [Welcome to Netscape]</span>
+    <div class="wb">
+      <i>_</i>
+      <i>□</i>
+      <i>×</i>
+    </div>
+  </div>
+
   <div class="menubar" id="menubar"></div>
+
   <div class="top">
+
     <div class="tools">
+
       <button class="tb" id="bBack"><b>◀</b>Back</button>
       <button class="tb" id="bFwd"><b>▶</b>Forward</button>
-      <button class="tb" id="bHome"><b>🏠</b>Home</button>
-      <button class="tb" id="bReload"><b>🔄</b>Reload</button>
-      <button class="tb" id="bImg"><b>🖼️</b>Images</button>
-      <button class="tb" id="bOpen"><b>📂</b>Open</button>
-      <button class="tb" id="bPrint"><b>🖨️</b>Print</button>
-      <button class="tb" id="bFind"><b>🔍</b>Find</button>
-      <button class="tb" id="bStop"><b>🛑</b>Stop</button>
+      <button class="tb" id="bHome"><b>⌂</b>Home</button>
+      <button class="tb" id="bReload"><b>↻</b>Reload</button>
+      <button class="tb" id="bImg"><b>▧</b>Images</button>
+      <button class="tb" id="bOpen"><b>▣</b>Open</button>
+      <button class="tb" id="bPrint"><b>▤</b>Print</button>
+      <button class="tb" id="bFind"><b>⌕</b>Find</button>
+      <button class="tb" id="bStop"><b>■</b>Stop</button>
+
     </div>
+
     <div id="throb" title="Netscape Home">N</div>
+
   </div>
-  <div class="loc"><label for="addr">Location:</label><input id="addr" spellcheck="false" autocomplete="off" autocapitalize="off"><button class="btn" id="bGo">Go</button></div>
+
+  <div class="loc">
+    <label for="addr">Location:</label>
+    <input id="addr" spellcheck="false" autocomplete="off" autocapitalize="off">
+    <button class="btn" id="bGo">Go</button>
+  </div>
+
   <div class="dir" id="dir"></div>
-  <div class="view"><iframe id="frame" title="Page" referrerpolicy="no-referrer"></iframe></div>
-  <div class="status"><div class="key">🔓</div><div id="msg">Welcome to Netscape</div><div class="prog"><i id="pbar"></i></div></div>
+
+  <div class="view">
+    <iframe
+      id="frame"
+      title="Netscape Browser Page"
+      sandbox="allow-scripts allow-forms allow-popups"
+      referrerpolicy="no-referrer">
+    </iframe>
+  </div>
+
+  <div class="status">
+    <div class="key">◈</div>
+    <div id="msg">Welcome to Netscape</div>
+    <div class="prog"><i id="pbar"></i></div>
+  </div>
+
 </div>
 
 <script>
-const $=id=>document.getElementById(id);
-const frame=$('frame'),addr=$('addr'),msg=$('msg');
-let hist=[],titles={},hi=-1,cur='',src='',tok=0,tick=null,wayback=false,imgs=true;
-let marks=JSON.parse(localStorage.getItem('ns3_marks')||'[]');
-const HOME='about:home';
+"use strict";
 
-/* script injected into every page: intercepts links/forms and reports to the window */
-function bridge(){
-  var P=function(o){parent.postMessage(o,'*')};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
-    var r=a.getAttribute('href');if(/^javascript:/i.test(r)||/^mailto:/i.test(r))return;
+const $ = id => document.getElementById(id);
+
+const frame = $("frame");
+const addr = $("addr");
+const msg = $("msg");
+
+const HOME = "about:home";
+
+let historyList = [];
+let titles = {};
+let historyIndex = -1;
+
+let currentURL = "";
+let currentSource = "";
+let lastExternalURL = "";
+
+let token = 0;
+let timer = null;
+
+let wayback = false;
+let imagesEnabled = true;
+
+let bookmarks = [];
+
+try {
+  bookmarks = JSON.parse(localStorage.getItem("ns3_marks") || "[]");
+  if (!Array.isArray(bookmarks)) bookmarks = [];
+} catch(e) {
+  bookmarks = [];
+}
+
+
+/* -------------------------
+   HTML HELPERS
+------------------------- */
+
+const escapeHTML = value =>
+  String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+
+const PAGECSS = `
+body {
+  font:16px "Times New Roman",serif;
+  background:white;
+  color:black;
+  margin:12px 18px;
+  user-select:text;
+}
+a {color:#0000ee}
+a:visited {color:#551a8b}
+h1 {font-size:32px}
+h2 {font-size:24px}
+h3 {font-size:19px}
+.n {
+  font:bold 44px Georgia,serif;
+  color:#000080;
+}
+.n span {color:#c00000}
+.box {
+  border:2px groove #888;
+  padding:8px 14px;
+  background:#f4f4f4;
+}
+td {vertical-align:top;padding:4px 12px 4px 0}
+`;
+
+function page(title,body) {
+  return `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>${escapeHTML(title)}</title>
+<style>${PAGECSS}</style>
+</head>
+<body>
+${body}
+${BRIDGE}
+</body>
+</html>`;
+}
+
+function searchForm(q="") {
+  return `
+  <form action="about:search">
+    <input type="text" name="q" value="${escapeHTML(q)}">
+    <input type="submit" value="Net Search">
+  </form>`;
+}
+
+
+/* -------------------------
+   PAGE BRIDGE
+------------------------- */
+
+function bridge() {
+
+  function send(data) {
+    parent.postMessage(data,"*");
+  }
+
+  document.addEventListener("click",function(e) {
+
+    const a = e.target.closest && e.target.closest("a[href]");
+
+    if (!a) return;
+
+    const href = a.getAttribute("href");
+
+    if (!href) return;
+
+    if (/^(javascript:|mailto:|tel:)/i.test(href)) return;
+
     e.preventDefault();
-    if(r.charAt(0)=='#'){var t=document.getElementById(r.slice(1))||document.getElementsByName(r.slice(1))[0];if(t)t.scrollIntoView();return}
-    P({t:'nav',u:a.href,blank:a.target=='_blank'});
-  },true);
-  document.addEventListener('mouseover',function(e){var a=e.target.closest&&e.target.closest('a[href]');P({t:'hover',u:a?a.href:''})});
-  document.addEventListener('submit',function(e){
-    e.preventDefault();var f=e.target,ac=f.getAttribute('action');
-    var u=new URL(ac||'',ac?document.baseURI:document.baseURI);
-    new FormData(f).forEach(function(v,k){if(typeof v=='string')u.searchParams.append(k,v)});
-    P({t:'nav',u:u.href});
-  },true);
-  window.addEventListener('load',function(){P({t:'title',s:document.title})});
-}
-const BRIDGE='<script>('+bridge.toString()+')()<'+'/script>';
 
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const PAGECSS=`body{font:16px "Times New Roman",Times,serif;background:#fff;color:#000;margin:12px 18px}a{color:#0000ee}a:visited{color:#551a8b}h1{font-size:32px}h2{font-size:24px}h3{font-size:19px}input[type=text]{font:14px Arial;width:60%;padding:2px}input[type=submit]{font:13px Arial}.n{font:bold 44px Georgia,serif;color:#000080}.n span{color:#c00000}.box{border:2px groove #888;padding:8px 14px;background:#f4f4f4}td{vertical-align:top;padding:4px 12px 4px 0}`;
-const page=(t,b)=>`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(t)}</title><style>${PAGECSS}</style></head><body>${b}${BRIDGE}</body></html>`;
-const sform=(q='')=>`<form action="about:search"><input type="text" name="q" value="${esc(q)}"> <input type="submit" value="Search"></form>`;
+    if (href.startsWith("#")) {
+      const target =
+        document.getElementById(href.slice(1)) ||
+        document.getElementsByName(href.slice(1))[0];
 
-const SITES={
- cool:['What\'s Cool?',[['Wikipedia','https://en.wikipedia.org/wiki/Main_Page'],['NASA','https://www.nasa.gov'],['Internet Archive','https://archive.org'],['Project Gutenberg','https://www.gutenberg.org'],['Hacker News','https://news.ycombinator.com'],['Hackaday','https://hackaday.com'],['Space.com','https://www.space.com'],['Smithsonian','https://www.si.edu']]],
- tech:['Net Directory',[['Mozilla','https://www.mozilla.org'],['W3C','https://www.w3.org'],['Linux Kernel','https://www.kernel.org'],['GNU Project','https://www.gnu.org'],['IETF','https://www.ietf.org'],['Stack Overflow','https://stackoverflow.com'],['Python','https://www.python.org'],['A List Apart','https://alistapart.com']]]
-};
-const listPage=(k)=>{const[t,l]=SITES[k];return page(t,`<h1>${t}</h1><hr><ul>${l.map(x=>`<li><a href="${x[1]}">${x[0]}</a> <small>- ${x[1]}</small></li>`).join('')}</ul><hr><a href="about:home">Back to Netscape Home</a>`)};
+      if (target) target.scrollIntoView();
 
-async function internal(u){
-  const name=u.slice(6).split('?')[0].toLowerCase();
-  const q=new URL('http://x/?'+(u.split('?')[1]||'')).searchParams;
-  switch(name){
-   case 'home': return page('Welcome to Netscape',`<center><div class="n">N<span>etscape</span></div><h3>Welcome to Netscape Navigator 3.0</h3></center><hr><center>${sform()}<br><small>Net Search powered by Wikipedia. Type a web address above to visit any site.</small></center><hr><table width="100%"><tr><td><h3>What's Cool</h3><a href="about:cool">Hot new sites</a><br><a href="https://en.wikipedia.org/wiki/Main_Page">Wikipedia</a><br><a href="https://archive.org">Internet Archive</a></td><td><h3>Technology</h3><a href="about:tech">Net Directory</a><br><a href="https://www.mozilla.org">Mozilla</a><br><a href="https://www.w3.org">W3C</a></td><td><h3>Your Browser</h3><a href="about:bookmarks">Bookmarks</a><br><a href="about:history">History</a><br><a href="about:handbook">Handbook</a></td></tr></table><hr><center><small>Netscape Communications Corporation - Mountain View, California</small></center>`);
-   case 'cool': return listPage('cool');
-   case 'tech': return listPage('tech');
-   case 'new': return page("What's New?",`<h1>What's New?</h1><hr><p>Netscape Navigator 3.0 now loads the real, modern Web. Pages are fetched through a gateway, so some sites will look different than they do in other browsers.</p><p>Try <b>Options &gt; 1996 Mode</b> to view sites through the Wayback Machine.</p><hr><a href="about:home">Home</a>`);
-   case 'handbook': return page('Handbook',`<h1>Handbook</h1><hr><ul><li>Type an address in <b>Location</b> and press Enter, or type words to search.</li><li><b>Back</b>, <b>Forward</b>, <b>Reload</b> and <b>Stop</b> work as usual.</li><li>Use <b>Bookmarks &gt; Add Bookmark</b> to save a page.</li><li><b>View &gt; Document Source</b> shows the HTML.</li><li>Some sites refuse to be fetched. Netscape then offers the Wayback Machine copy.</li></ul><hr><a href="about:home">Home</a>`);
-   case 'bookmarks': return page('Bookmarks',`<h1>Bookmarks</h1><hr>${marks.length?'<ul>'+marks.map(m=>`<li><a href="${esc(m.u)}">${esc(m.t)}</a></li>`).join('')+'</ul>':'<p>No bookmarks yet. Choose Bookmarks &gt; Add Bookmark.</p>'}<hr><a href="about:home">Home</a>`);
-   case 'history': return page('History',`<h1>History</h1><hr><ol>${hist.slice().reverse().map(h=>`<li><a href="${esc(h)}">${esc(titles[h]||h)}</a><br><small>${esc(h)}</small></li>`).join('')}</ol><hr><a href="about:home">Home</a>`);
-   case 'source': return page('Source of '+cur,`<h3>${esc(cur)}</h3><pre style="font:12px monospace;white-space:pre-wrap;user-select:text">${esc(src)}</pre>`);
-   case 'about': return page('About Netscape',`<center><div class="n">N<span>etscape</span></div><h2>Netscape Navigator 3.0</h2></center><hr><p>Copyright &copy; 1996 Netscape Communications Corporation. Rebuilt for the modern Web.</p>`);
-   case 'search': {
-     const s=q.get('q')||''; let body=sform(s)+'<hr>';
-     if(s){
-       try{
-         const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=15&srsearch='+encodeURIComponent(s));
-         const j=await r.json(); const res=j.query.search;
-         body+=`<h3>Net Search results for "${esc(s)}"</h3>`+(res.length?'<ol>'+res.map(x=>`<li><a href="https://en.wikipedia.org/wiki/${encodeURIComponent(x.title.replace(/ /g,'_'))}">${esc(x.title)}</a><br><small>${esc(x.snippet.replace(/<[^>]+>/g,'').replace(/&quot;/g,'"'))}...</small></li>`).join('')+'</ol>':'<p>No documents match your query.</p>')+`<hr><a href="https://lite.duckduckgo.com/lite/?q=${encodeURIComponent(s)}">Search the whole Web instead</a>`;
-       }catch(e){body+='<p>Net Search could not be reached. Check your connection.</p>'}
-     }
-     return page('Net Search',body);}
-   case 'error': return page('Netscape is unable to locate the server',`<h2>Netscape is unable to locate the server:</h2><p><b>${esc(q.get('u'))}</b></p><p>The server does not have a DNS entry, refused the connection, or does not allow the document to be shown. Check the address and try again.</p><ul><li><a href="${esc(q.get('u'))}">Try again</a></li><li><a href="about:wayback?u=${encodeURIComponent(q.get('u'))}">View the Wayback Machine copy</a></li><li><a href="about:external?u=${encodeURIComponent(q.get('u'))}">Open in a new window</a></li></ul>`);
-  }
-  return page('Not found',`<h2>Netscape cannot open about:${esc(name)}</h2><a href="about:home">Home</a>`);
-}
-
-const PROXIES=[u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),u=>'https://corsproxy.io/?url='+encodeURIComponent(u),u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u)];
-async function grab(url,my){
-  for(const p of PROXIES){
-    if(my!==tok)return null;
-    try{
-      const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
-      const r=await fetch(p(url),{signal:c.signal});clearTimeout(t);
-      if(!r.ok)continue;const x=await r.text();if(x.length>30)return x;
-    }catch(e){}
-  }
-  throw new Error('fail');
-}
-function render(html,url){
-  const d=new DOMParser().parseFromString(html,'text/html');
-  d.querySelectorAll('script,meta[http-equiv],base').forEach(n=>n.remove());
-  if(!imgs)d.querySelectorAll('img,picture,video').forEach(n=>n.remove());
-  const b=d.createElement('base');b.href=url;d.head.prepend(b);
-  const s=d.createElement('script');s.textContent='('+bridge.toString()+')()';d.body.append(s);
-  return '<!DOCTYPE html>'+d.documentElement.outerHTML;
-}
-function normalize(v){
-  v=v.trim();if(!v)return'';
-  if(/^about:/i.test(v))return v.toLowerCase().startsWith('about:search')?v:v.toLowerCase();
-  if(/^https?:\/\//i.test(v))return v;
-  if(!/\s/.test(v)&&(/^[\w-]+(\.[\w-]+)+(:\d+)?([\/?#].*)?$/.test(v)||/^localhost/i.test(v)))return'https://'+v;
-  return 'about:search?q='+encodeURIComponent(v);
-}
-function busy(on,text){
-  clearInterval(tick);$('throb').classList.toggle('go',on);
-  const bar=$('pbar');
-  if(on){let w=5;bar.style.width='5%';tick=setInterval(()=>{w=Math.min(90,w+(90-w)*.08);bar.style.width=w+'%'},200);if(text)msg.textContent=text}
-  else bar.style.width='0';
-}
-function setTitle(t){$('ttl').textContent='Netscape - ['+(t||cur)+']';document.title=t||'Netscape Navigator 3.0'}
-function showHTML(h){frame.removeAttribute('src');frame.srcdoc=h}
-function showSrc(u){frame.removeAttribute('srcdoc');frame.src=u}
-function nav(){$('bBack').disabled=hi<=0;$('bFwd').disabled=hi>=hist.length-1}
-
-async function go(raw,push=true){
-  let url=normalize(raw);if(!url)return;
-  const my=++tok;
-  if(push){hist=hist.slice(0,hi+1);if(hist[hi]!==url){hist.push(url);hi++}}
-  cur=url;addr.value=url.startsWith('about:home')?'':url;nav();
-  if(url.startsWith('about:')){
-    if(/^about:(external|wayback)/.test(url)){
-      const t=decodeURIComponent(url.split('u=')[1]||'');
-      if(url.startsWith('about:external')){window.open(t,'_blank','noopener');hist.pop();hi--;cur=hist[hi]||'';nav();return}
-      busy(true,'Contacting web.archive.org...');addr.value=t;cur=t;hist[hi]=t;showSrc('https://web.archive.org/web/'+t);setTitle('Wayback Machine: '+t);return;
+      return;
     }
-    busy(true,'Opening '+url);
-    const h=await internal(url);if(my!==tok)return;
-    src=h;showHTML(h);setTitle(titles[url]);busy(false);msg.textContent='Document: Done';return;
+
+    send({
+      type:"navigate",
+      url:a.href,
+      blank:a.target === "_blank"
+    });
+
+  },true);
+
+
+  document.addEventListener("mouseover",function(e) {
+
+    const a = e.target.closest && e.target.closest("a[href]");
+
+    send({
+      type:"hover",
+      url:a ? a.href : ""
+    });
+
+  });
+
+
+  document.addEventListener("submit",function(e) {
+
+    const form = e.target;
+
+    if (!(form instanceof HTMLFormElement)) return;
+
+    e.preventDefault();
+
+    const method = (form.method || "get").toLowerCase();
+
+    if (method !== "get") {
+      send({type:"notice",text:"POST forms are not supported by this browser gateway."});
+      return;
+    }
+
+    const target = new URL(
+      form.getAttribute("action") || document.URL,
+      document.baseURI
+    );
+
+    const data = new FormData(form);
+
+    for (const [key,value] of data.entries()) {
+      if (typeof value === "string") {
+        target.searchParams.append(key,value);
+      }
+    }
+
+    send({
+      type:"navigate",
+      url:target.href
+    });
+
+  },true);
+
+
+  window.addEventListener("load",function() {
+    send({
+      type:"title",
+      title:document.title
+    });
+  });
+
+}
+
+const BRIDGE =
+  "<script>(" + bridge.toString() + ")()<" + "/script>";
+
+
+/* -------------------------
+   INTERNAL WEBSITES
+------------------------- */
+
+const SITES = {
+
+  cool:[
+    "What's Cool?",
+    [
+      ["Wikipedia","https://en.wikipedia.org/wiki/Main_Page"],
+      ["NASA","https://www.nasa.gov"],
+      ["Internet Archive","https://archive.org"],
+      ["Project Gutenberg","https://www.gutenberg.org"],
+      ["Hacker News","https://news.ycombinator.com"],
+      ["Hackaday","https://hackaday.com"],
+      ["Space.com","https://www.space.com"],
+      ["Smithsonian","https://www.si.edu"]
+    ]
+  ],
+
+  tech:[
+    "Net Directory",
+    [
+      ["Mozilla","https://www.mozilla.org"],
+      ["W3C","https://www.w3.org"],
+      ["Linux Kernel","https://www.kernel.org"],
+      ["GNU Project","https://www.gnu.org"],
+      ["IETF","https://www.ietf.org"],
+      ["Stack Overflow","https://stackoverflow.com"],
+      ["Python","https://www.python.org"],
+      ["A List Apart","https://alistapart.com"]
+    ]
+  ]
+
+};
+
+
+function listPage(key) {
+
+  const [title,links] = SITES[key];
+
+  return page(title,`
+    <h1>${title}</h1>
+    <hr>
+    <ul>
+      ${links.map(item => `
+        <li>
+          <a href="${item[1]}">${escapeHTML(item[0])}</a>
+          <small> - ${escapeHTML(item[1])}</small>
+        </li>
+      `).join("")}
+    </ul>
+    <hr>
+    <a href="about:home">Back to Netscape Home</a>
+  `);
+
+}
+
+
+async function internal(url) {
+
+  const questionIndex = url.indexOf("?");
+
+  const name = url.slice(6,questionIndex < 0 ? undefined : questionIndex)
+    .toLowerCase();
+
+  const query = new URLSearchParams(
+    questionIndex < 0 ? "" : url.slice(questionIndex + 1)
+  );
+
+  switch(name) {
+
+    case "home":
+
+      return page("Welcome to Netscape",`
+
+        <center>
+          <div class="n">N<span>etscape</span></div>
+          <h2>Welcome to Netscape Navigator 3.0</h2>
+        </center>
+
+        <hr>
+
+        <center>
+          ${searchForm()}
+          <br>
+          <small>
+            Net Search powered by Wikipedia.
+            Type a web address above to visit a website.
+          </small>
+        </center>
+
+        <hr>
+
+        <table width="100%">
+          <tr>
+
+            <td>
+              <h3>What's Cool</h3>
+              <a href="about:cool">Hot new sites</a><br>
+              <a href="https://en.wikipedia.org/wiki/Main_Page">Wikipedia</a><br>
+              <a href="https://archive.org">Internet Archive</a>
+            </td>
+
+            <td>
+              <h3>Technology</h3>
+              <a href="about:tech">Net Directory</a><br>
+              <a href="https://www.mozilla.org">Mozilla</a><br>
+              <a href="https://www.w3.org">W3C</a>
+            </td>
+
+            <td>
+              <h3>Your Browser</h3>
+              <a href="about:bookmarks">Bookmarks</a><br>
+              <a href="about:history">History</a><br>
+              <a href="about:handbook">Handbook</a>
+            </td>
+
+          </tr>
+        </table>
+
+        <hr>
+
+        <center>
+          <small>
+            Netscape Communications Corporation
+            &mdash; Mountain View, California
+          </small>
+        </center>
+
+      `);
+
+
+    case "cool":
+      return listPage("cool");
+
+
+    case "tech":
+      return listPage("tech");
+
+
+    case "new":
+
+      return page("What's New?",`
+
+        <h1>What's New?</h1>
+        <hr>
+
+        <p>
+          Netscape Navigator 3.0 now explores the modern Web.
+        </p>
+
+        <p>
+          Websites are loaded through an external gateway.
+          Some websites may not be compatible.
+        </p>
+
+        <p>
+          Try Options &gt; 1996 Mode to explore archived
+          versions of websites.
+        </p>
+
+        <hr>
+        <a href="about:home">Home</a>
+
+      `);
+
+
+    case "handbook":
+
+      return page("Handbook",`
+
+        <h1>Netscape Handbook</h1>
+        <hr>
+
+        <ul>
+          <li>Enter a website address in Location.</li>
+          <li>Press Enter or click Go to navigate.</li>
+          <li>Use Back and Forward to navigate history.</li>
+          <li>Use Bookmarks to save favourite websites.</li>
+          <li>Use View &gt; Document Source to inspect page HTML.</li>
+          <li>Use Options to activate 1996 Mode.</li>
+        </ul>
+
+        <hr>
+        <a href="about:home">Home</a>
+
+      `);
+
+
+    case "bookmarks":
+
+      return page("Bookmarks",`
+
+        <h1>Bookmarks</h1>
+        <hr>
+
+        ${
+          bookmarks.length
+          ? "<ul>" + bookmarks.map(b => `
+              <li>
+                <a href="${escapeHTML(b.url)}">
+                  ${escapeHTML(b.title)}
+                </a>
+              </li>
+            `).join("") + "</ul>"
+          : "<p>No bookmarks yet.</p>"
+        }
+
+        <hr>
+        <a href="about:home">Home</a>
+
+      `);
+
+
+    case "history":
+
+      return page("History",`
+
+        <h1>History</h1>
+        <hr>
+
+        ${
+          historyList.length
+          ? "<ol>" + historyList.slice().reverse().map(u => `
+              <li>
+                <a href="${escapeHTML(u)}">
+                  ${escapeHTML(titles[u] || u)}
+                </a>
+                <br>
+                <small>${escapeHTML(u)}</small>
+              </li>
+            `).join("") + "</ol>"
+          : "<p>No browsing history.</p>"
+        }
+
+        <hr>
+        <a href="about:home">Home</a>
+
+      `);
+
+
+    case "source":
+
+      return page("Document Source",`
+
+        <h2>Document Source</h2>
+        <hr>
+
+        <p><b>${escapeHTML(lastExternalURL || currentURL)}</b></p>
+
+        <pre style="
+          font:12px monospace;
+          white-space:pre-wrap;
+          user-select:text;
+          overflow-wrap:anywhere;
+        ">${escapeHTML(currentSource)}</pre>
+
+      `);
+
+
+    case "about":
+
+      return page("About Netscape",`
+
+        <center>
+          <div class="n">N<span>etscape</span></div>
+          <h2>Netscape Navigator 3.0</h2>
+        </center>
+
+        <hr>
+
+        <p>
+          Copyright &copy; 1996 Netscape Communications Corporation.
+        </p>
+
+        <p>
+          A modern nostalgic recreation inspired by the
+          classic Netscape Navigator browser.
+        </p>
+
+        <p>
+          Built using HTML, CSS and JavaScript.
+        </p>
+
+      `);
+
+
+    case "search": {
+
+      const term = query.get("q") || "";
+
+      let body = `
+        <h1>Net Search</h1>
+        ${searchForm(term)}
+        <hr>
+      `;
+
+      if (!term) return page("Net Search",body);
+
+      try {
+
+        const response = await fetch(
+          "https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=15&srsearch=" +
+          encodeURIComponent(term)
+        );
+
+        if (!response.ok) throw new Error("Search unavailable");
+
+        const data = await response.json();
+
+        const results = data.query.search;
+
+        body += `<h3>Results for "${escapeHTML(term)}"</h3>`;
+
+        if (results.length) {
+
+          body += "<ol>";
+
+          body += results.map(item => {
+
+            const clean = item.snippet
+              .replace(/<[^>]*>/g,"")
+              .replace(/&quot;/g,'"');
+
+            return `
+              <li>
+                <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(item.title.replace(/ /g,"_"))}">
+                  ${escapeHTML(item.title)}
+                </a>
+                <br>
+                <small>${escapeHTML(clean)}</small>
+              </li>
+            `;
+
+          }).join("");
+
+          body += "</ol>";
+
+        } else {
+
+          body += "<p>No documents match your query.</p>";
+
+        }
+
+        body += `
+          <hr>
+          <a href="https://lite.duckduckgo.com/lite/?q=${encodeURIComponent(term)}">
+            Search the whole Web instead
+          </a>
+        `;
+
+      } catch(e) {
+
+        body += `
+          <p>Net Search could not be reached.</p>
+          <p>Check your internet connection and try again.</p>
+        `;
+
+      }
+
+      return page("Net Search",body);
+
+    }
+
+
+    case "error": {
+
+      const failed = query.get("u") || "";
+
+      return page("Unable to locate server",`
+
+        <h2>Netscape is unable to locate the server:</h2>
+
+        <p><b>${escapeHTML(failed)}</b></p>
+
+        <p>
+          The server refused the connection or the
+          gateway could not retrieve the document.
+        </p>
+
+        <ul>
+          <li>
+            <a href="${escapeHTML(failed)}">Try again</a>
+          </li>
+          <li>
+            <a href="about:wayback?u=${encodeURIComponent(failed)}">
+              View Wayback Machine copy
+            </a>
+          </li>
+          <li>
+            <a href="about:external?u=${encodeURIComponent(failed)}">
+              Open in external browser
+            </a>
+          </li>
+        </ul>
+
+      `);
+
+    }
+
   }
-  if(wayback){busy(true,'Contacting web.archive.org...');showSrc('https://web.archive.org/web/1996/'+url);setTitle(url);return}
-  busy(true,'Looking up host '+new URL(url).hostname+'...');
-  setTitle(url);
-  try{
-    const t1=setTimeout(()=>{if(my===tok)msg.textContent='Contacting host '+new URL(url).hostname+'...'},800);
-    const html=await grab(url,my);clearTimeout(t1);
-    if(my!==tok||html===null)return;
-    src=html;msg.textContent='Transferring data from '+new URL(url).hostname+'...';
+
+  return page("Not Found",`
+    <h2>Unknown Netscape page</h2>
+    <a href="about:home">Return Home</a>
+  `);
+
+}
+
+
+/* -------------------------
+   WEB GATEWAY
+------------------------- */
+
+const PROXIES = [
+
+  url =>
+    "https://api.allorigins.win/raw?url=" +
+    encodeURIComponent(url),
+
+  url =>
+    "https://corsproxy.io/?url=" +
+    encodeURIComponent(url),
+
+  url =>
+    "https://api.codetabs.com/v1/proxy?quest=" +
+    encodeURIComponent(url)
+
+];
+
+
+async function grab(url,myToken) {
+
+  for (const proxy of PROXIES) {
+
+    if (myToken !== token) return null;
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+      () => controller.abort(),
+      10000
+    );
+
+    try {
+
+      const response = await fetch(
+        proxy(url),
+        {signal:controller.signal}
+      );
+
+      clearTimeout(timeout);
+
+      if (!response.ok) continue;
+
+      const html = await response.text();
+
+      if (html.length > 30) return html;
+
+    } catch(e) {
+
+      clearTimeout(timeout);
+
+    }
+
+  }
+
+  throw new Error("Unable to retrieve website");
+
+}
+
+
+/* -------------------------
+   HTML SANITIZATION
+------------------------- */
+
+function render(html,url) {
+
+  const documentPage = new DOMParser()
+    .parseFromString(html,"text/html");
+
+  documentPage
+    .querySelectorAll(
+      "script,iframe,frame,frameset,object,embed,applet,portal,base"
+    )
+    .forEach(element => element.remove());
+
+  documentPage
+    .querySelectorAll('meta[http-equiv]')
+    .forEach(element => element.remove());
+
+  documentPage
+    .querySelectorAll("*")
+    .forEach(element => {
+
+      for (const attribute of [...element.attributes]) {
+
+        const name = attribute.name.toLowerCase();
+        const value = attribute.value.trim();
+
+        if (name.startsWith("on")) {
+          element.removeAttribute(attribute.name);
+        }
+
+        if (name === "srcdoc") {
+          element.removeAttribute(attribute.name);
+        }
+
+        if (
+          ["href","src","action","formaction","xlink:href"].includes(name) &&
+          /^\s*(javascript:|vbscript:|data:text\/html)/i.test(value)
+        ) {
+          element.removeAttribute(attribute.name);
+        }
+
+      }
+
+    });
+
+  if (!imagesEnabled) {
+
+    documentPage
+      .querySelectorAll("img,picture,video")
+      .forEach(element => element.remove());
+
+  }
+
+  const base = documentPage.createElement("base");
+
+  base.href = url;
+
+  documentPage.head.prepend(base);
+
+  const script = documentPage.createElement("script");
+
+  script.textContent = "(" + bridge.toString() + ")()";
+
+  documentPage.body.append(script);
+
+  return "<!DOCTYPE html>" + documentPage.documentElement.outerHTML;
+
+}
+
+
+/* -------------------------
+   ADDRESS HANDLING
+------------------------- */
+
+function normalize(value) {
+
+  value = value.trim();
+
+  if (!value) return "";
+
+  if (/^about:/i.test(value)) {
+
+    const index = value.indexOf("?");
+
+    const name = value.slice(
+      6,
+      index < 0 ? undefined : index
+    ).toLowerCase();
+
+    return "about:" + name +
+      (index < 0 ? "" : value.slice(index));
+
+  }
+
+  if (/^https?:\/\//i.test(value)) return value;
+
+  if (
+    !/\s/.test(value) &&
+    (
+      /^[\w-]+(\.[\w-]+)+(:\d+)?([\/?#].*)?$/.test(value) ||
+      /^localhost(:\d+)?/i.test(value)
+    )
+  ) {
+
+    return "https://" + value;
+
+  }
+
+  return "about:search?q=" + encodeURIComponent(value);
+
+}
+
+
+/* -------------------------
+   BROWSER STATUS
+------------------------- */
+
+function busy(active,text) {
+
+  clearInterval(timer);
+
+  $("throb").classList.toggle("go",active);
+
+  const bar = $("pbar");
+
+  if (active) {
+
+    let width = 5;
+
+    bar.style.width = "5%";
+
+    timer = setInterval(() => {
+
+      width = Math.min(90,width + (90-width)*0.08);
+
+      bar.style.width = width + "%";
+
+    },200);
+
+    if (text) msg.textContent = text;
+
+  } else {
+
+    bar.style.width = "0";
+
+  }
+
+}
+
+
+function setTitle(title) {
+
+  $("ttl").textContent =
+    "Netscape - [" + (title || currentURL) + "]";
+
+  document.title = title || "Netscape Navigator 3.0";
+
+}
+
+
+function showHTML(html) {
+
+  frame.removeAttribute("src");
+
+  frame.srcdoc = html;
+
+}
+
+
+function showURL(url) {
+
+  frame.removeAttribute("srcdoc");
+
+  frame.src = url;
+
+}
+
+
+function updateNavigation() {
+
+  $("bBack").disabled = historyIndex <= 0;
+
+  $("bFwd").disabled =
+    historyIndex >= historyList.length - 1;
+
+}
+
+
+/* -------------------------
+   MAIN NAVIGATION ENGINE
+------------------------- */
+
+async function go(raw,push=true) {
+
+  const url = normalize(raw);
+
+  if (!url) return;
+
+  const myToken = ++token;
+
+  if (push) {
+
+    historyList = historyList.slice(0,historyIndex+1);
+
+    if (historyList[historyIndex] !== url) {
+
+      historyList.push(url);
+
+      historyIndex++;
+
+    }
+
+  }
+
+  currentURL = url;
+
+  addr.value = url === HOME ? "" : url;
+
+  updateNavigation();
+
+  busy(true,"Opening " + url);
+
+  if (url.startsWith("about:")) {
+
+    if (url.startsWith("about:external")) {
+
+      const target = new URLSearchParams(
+        url.split("?")[1] || ""
+      ).get("u");
+
+      if (target) window.open(target,"_blank","noopener");
+
+      busy(false);
+
+      return;
+
+    }
+
+    if (url.startsWith("about:wayback")) {
+
+      const target = new URLSearchParams(
+        url.split("?")[1] || ""
+      ).get("u");
+
+      if (target) {
+
+        currentURL = target;
+
+        addr.value = target;
+
+        lastExternalURL = target;
+
+        showURL(
+          "https://web.archive.org/web/1996/" + target
+        );
+
+        setTitle("Wayback Machine");
+
+        busy(false);
+
+        return;
+
+      }
+
+    }
+
+    try {
+
+      const html = await internal(url);
+
+      if (myToken !== token) return;
+
+      currentSource = html;
+
+      showHTML(html);
+
+      setTitle(url === HOME ? "Welcome to Netscape" : url);
+
+      busy(false);
+
+      msg.textContent = "Document: Done";
+
+    } catch(e) {
+
+      busy(false);
+
+      msg.textContent = "Unable to open internal page";
+
+    }
+
+    return;
+
+  }
+
+
+  lastExternalURL = url;
+
+  if (wayback) {
+
+    showURL(
+      "https://web.archive.org/web/1996/" + url
+    );
+
+    setTitle("Wayback Machine");
+
+    busy(false);
+
+    return;
+
+  }
+
+
+  let hostname;
+
+  try {
+
+    hostname = new URL(url).hostname;
+
+  } catch(e) {
+
+    busy(false);
+
+    msg.textContent = "Invalid address";
+
+    return;
+
+  }
+
+  try {
+
+    const html = await grab(url,myToken);
+
+    if (myToken !== token || html === null) return;
+
+    currentSource = html;
+
     showHTML(render(html,url));
-  }catch(e){
-    if(my!==tok)return;
-    busy(false);msg.textContent='Error: unable to locate server';
-    const h=await internal('about:error?u='+encodeURIComponent(url));showHTML(h);
-  }
-}
-frame.addEventListener('load',()=>{if(frame.getAttribute('srcdoc')!==null||frame.src){busy(false);msg.textContent='Document: Done'}});
 
-window.addEventListener('message',e=>{
-  if(e.source!==frame.contentWindow)return;const d=e.data||{};
-  if(d.t==='nav'){d.blank?window.open(d.u,'_blank','noopener'):go(d.u)}
-  else if(d.t==='hover')msg.textContent=d.u||'Document: Done';
-  else if(d.t==='title'){titles[cur]=d.s;if(d.s)setTitle(d.s)}
+    setTitle(hostname);
+
+    busy(false);
+
+    msg.textContent = "Document: Done";
+
+  } catch(e) {
+
+    if (myToken !== token) return;
+
+    const errorPage = await internal(
+      "about:error?u=" + encodeURIComponent(url)
+    );
+
+    if (myToken !== token) return;
+
+    showHTML(errorPage);
+
+    busy(false);
+
+    msg.textContent = "Error: Unable to locate server";
+
+    setTitle("Unable to locate server");
+
+  }
+
+}
+
+
+/* -------------------------
+   FRAME EVENTS
+------------------------- */
+
+frame.addEventListener("load",() => {
+
+  if (frame.getAttribute("srcdoc") !== null || frame.src) {
+
+    busy(false);
+
+  }
+
 });
 
-const stop=()=>{tok++;busy(false);msg.textContent='Transfer interrupted!'};
-$('bBack').onclick=()=>{if(hi>0){hi--;go(hist[hi],false)}};
-$('bFwd').onclick=()=>{if(hi<hist.length-1){hi++;go(hist[hi],false)}};
-$('bHome').onclick=()=>go(HOME);
-$('throb').onclick=()=>go(HOME);
-$('bReload').onclick=()=>go(cur||HOME,false);
-$('bStop').onclick=stop;
-$('bOpen').onclick=()=>{addr.focus();addr.select()};
-$('bGo').onclick=()=>go(addr.value);
-addr.onkeydown=e=>{if(e.key==='Enter')go(addr.value)};
-addr.onfocus=()=>addr.select();
-$('bImg').onclick=()=>{imgs=!imgs;msg.textContent='Images '+(imgs?'on':'off');go(cur||HOME,false)};
-$('bFind').onclick=()=>{const t=prompt('Find what:');if(t){try{frame.contentWindow.find(t)}catch(e){msg.textContent='Find is not available for this page'}}};
-$('bPrint').onclick=()=>{try{frame.contentWindow.focus();frame.contentWindow.print()}catch(e){window.print()}};
 
-function addMark(){if(!cur||cur===HOME)return;if(!marks.find(m=>m.u===cur)){marks.push({u:cur,t:titles[cur]||cur});localStorage.setItem('ns3_marks',JSON.stringify(marks))}msg.textContent='Bookmark added'}
-function clearHist(){hist=[cur];hi=0;titles={};nav();msg.textContent='History cleared'}
-const MENUS=()=>({
- File:[['New Window',()=>window.open(location.href)],['Open Location...',()=>{addr.focus();addr.select()}],'-',['Save As (source)...',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([src],{type:'text/html'}));a.download='page.html';a.click()}],['Print...',()=>$('bPrint').click()]],
- Edit:[['Find...',()=>$('bFind').click()],['Select All',()=>{try{frame.contentDocument.execCommand('selectAll')}catch(e){}}]],
- View:[['Reload',()=>$('bReload').click()],['Load Images',()=>$('bImg').click()],'-',['Document Source',()=>{if(cur)go('about:source')}]],
- Go:[['Back',()=>$('bBack').click()],['Forward',()=>$('bFwd').click()],['Home',()=>go(HOME)],'-',['View History',()=>go('about:history')]],
- Bookmarks:[['Add Bookmark',addMark],['View Bookmarks',()=>go('about:bookmarks')],...(marks.length?['-']:[]),...marks.map(m=>[m.t.slice(0,40),()=>go(m.u)])],
- Options:[[(wayback?'✔ ':'   ')+'1996 Mode (Wayback Machine)',()=>{wayback=!wayback;msg.textContent='1996 Mode '+(wayback?'on':'off')}],[(imgs?'✔ ':'   ')+'Auto Load Images',()=>{imgs=!imgs}],'-',['Clear History',clearHist]],
- Directory:[["What's New?",()=>go('about:new')],["What's Cool?",()=>go('about:cool')],['Net Directory',()=>go('about:tech')]],
- Help:[['Handbook',()=>go('about:handbook')],['About Netscape',()=>go('about:about')]]
-});
-const mb=$('menubar');
-function buildMenus(){
-  mb.innerHTML='';const M=MENUS();
-  for(const k in M){
-    const d=document.createElement('div');d.textContent=k;const dd=document.createElement('div');dd.className='dd';
-    M[k].forEach(it=>{if(it==='-'){dd.append(document.createElement('hr'));return}
-      const r=document.createElement('div');r.textContent=it[0];r.onclick=e=>{e.stopPropagation();close();it[1]()};dd.append(r)});
-    d.append(dd);d.onclick=e=>{const o=d.classList.contains('open');close();if(!o)d.classList.add('open');e.stopPropagation()};
-    d.onmouseenter=()=>{if(mb.querySelector('.open')){close();d.classList.add('open')}};
-    mb.append(d);
+window.addEventListener("message",event => {
+
+  if (event.source !== frame.contentWindow) return;
+
+  const data = event.data || {};
+
+  if (data.type === "navigate") {
+
+    if (data.blank) {
+
+      window.open(data.url,"_blank","noopener");
+
+    } else {
+
+      go(data.url);
+
+    }
+
   }
+
+  else if (data.type === "hover") {
+
+    msg.textContent = data.url || "Document: Done";
+
+  }
+
+  else if (data.type === "title") {
+
+    titles[currentURL] = data.title;
+
+    if (data.title) setTitle(data.title);
+
+  }
+
+  else if (data.type === "notice") {
+
+    msg.textContent = data.text;
+
+  }
+
+});
+
+
+/* -------------------------
+   TOOLBAR CONTROLS
+------------------------- */
+
+$("bBack").onclick = () => {
+
+  if (historyIndex > 0) {
+
+    historyIndex--;
+
+    go(historyList[historyIndex],false);
+
+  }
+
+};
+
+
+$("bFwd").onclick = () => {
+
+  if (historyIndex < historyList.length-1) {
+
+    historyIndex++;
+
+    go(historyList[historyIndex],false);
+
+  }
+
+};
+
+
+$("bHome").onclick = () => go(HOME);
+
+$("throb").onclick = () => go(HOME);
+
+$("bReload").onclick = () => go(currentURL || HOME,false);
+
+$("bStop").onclick = () => {
+
+  token++;
+
+  busy(false);
+
+  msg.textContent = "Transfer interrupted!";
+
+};
+
+
+$("bOpen").onclick = () => {
+
+  addr.focus();
+
+  addr.select();
+
+};
+
+
+$("bGo").onclick = () => go(addr.value);
+
+
+addr.addEventListener("keydown",event => {
+
+  if (event.key === "Enter") go(addr.value);
+
+});
+
+
+$("bImg").onclick = () => {
+
+  imagesEnabled = !imagesEnabled;
+
+  msg.textContent =
+    "Images " + (imagesEnabled ? "enabled" : "disabled");
+
+  go(currentURL || HOME,false);
+
+};
+
+
+$("bFind").onclick = () => {
+
+  const term = prompt("Find what:");
+
+  if (!term) return;
+
+  try {
+
+    frame.contentWindow.find(term);
+
+  } catch(e) {
+
+    msg.textContent = "Find unavailable";
+
+  }
+
+};
+
+
+$("bPrint").onclick = () => {
+
+  try {
+
+    frame.contentWindow.focus();
+
+    frame.contentWindow.print();
+
+  } catch(e) {
+
+    window.print();
+
+  }
+
+};
+
+
+/* -------------------------
+   BOOKMARKS
+------------------------- */
+
+function saveBookmarks() {
+
+  try {
+
+    localStorage.setItem(
+      "ns3_marks",
+      JSON.stringify(bookmarks)
+    );
+
+  } catch(e) {
+
+    msg.textContent = "Unable to save bookmarks";
+
+  }
+
 }
-const close=()=>mb.querySelectorAll('.open').forEach(n=>n.classList.remove('open'));
-document.addEventListener('click',close);
-mb.addEventListener('mouseenter',buildMenus,true);
+
+
+function addBookmark() {
+
+  if (!currentURL || currentURL === HOME) return;
+
+  if (bookmarks.some(b => b.url === currentURL)) {
+
+    msg.textContent = "Already bookmarked";
+
+    return;
+
+  }
+
+  bookmarks.push({
+
+    url:currentURL,
+
+    title:titles[currentURL] || currentURL
+
+  });
+
+  saveBookmarks();
+
+  msg.textContent = "Bookmark added";
+
+  buildMenus();
+
+}
+
+
+function clearHistory() {
+
+  historyList = currentURL ? [currentURL] : [];
+
+  historyIndex = historyList.length - 1;
+
+  titles = {};
+
+  updateNavigation();
+
+  msg.textContent = "History cleared";
+
+}
+
+
+/* -------------------------
+   MENUS
+------------------------- */
+
+function getMenus() {
+
+  return {
+
+    File:[
+
+      ["New Window",() => window.open(location.href,"_blank")],
+
+      ["Open Location...",() => {
+
+        addr.focus();
+
+        addr.select();
+
+      }],
+
+      "-",
+
+      ["Save As (source)...",() => {
+
+        const blob = new Blob(
+          [currentSource],
+          {type:"text/html;charset=utf-8"}
+        );
+
+        const link = document.createElement("a");
+
+        const objectURL = URL.createObjectURL(blob);
+
+        link.href = objectURL;
+
+        link.download = "netscape-page.html";
+
+        link.click();
+
+        setTimeout(() => URL.revokeObjectURL(objectURL),1000);
+
+      }],
+
+      ["Print...",() => $("bPrint").click()]
+
+    ],
+
+
+    Edit:[
+
+      ["Find...",() => $("bFind").click()],
+
+      ["Select All",() => {
+
+        try {
+
+          frame.contentDocument.execCommand("selectAll");
+
+        } catch(e) {}
+
+      }]
+
+    ],
+
+
+    View:[
+
+      ["Reload",() => $("bReload").click()],
+
+      ["Load Images",() => $("bImg").click()],
+
+      "-",
+
+      ["Document Source",() => {
+
+        if (currentSource) {
+
+          go("about:source");
+
+        }
+
+      }]
+
+    ],
+
+
+    Go:[
+
+      ["Back",() => $("bBack").click()],
+
+      ["Forward",() => $("bFwd").click()],
+
+      ["Home",() => go(HOME)],
+
+      "-",
+
+      ["View History",() => go("about:history")]
+
+    ],
+
+
+    Bookmarks:[
+
+      ["Add Bookmark",addBookmark],
+
+      ["View Bookmarks",() => go("about:bookmarks")],
+
+      ...(bookmarks.length ? ["-"] : []),
+
+      ...bookmarks.map(b => [
+
+        b.title.slice(0,40),
+
+        () => go(b.url)
+
+      ])
+
+    ],
+
+
+    Options:[
+
+      [
+
+        (wayback ? "✓ " : "") + "1996 Mode (Wayback Machine)",
+
+        () => {
+
+          wayback = !wayback;
+
+          msg.textContent =
+            "1996 Mode " + (wayback ? "enabled" : "disabled");
+
+        }
+
+      ],
+
+      [
+
+        (imagesEnabled ? "✓ " : "") + "Auto Load Images",
+
+        () => {
+
+          imagesEnabled = !imagesEnabled;
+
+          msg.textContent =
+            "Auto Load Images " + (imagesEnabled ? "enabled" : "disabled");
+
+          go(currentURL || HOME,false);
+
+        }
+
+      ],
+
+      "-",
+
+      ["Clear History",clearHistory]
+
+    ],
+
+
+    Directory:[
+
+      ["What's New?",() => go("about:new")],
+
+      ["What's Cool?",() => go("about:cool")],
+
+      ["Net Directory",() => go("about:tech")]
+
+    ],
+
+
+    Help:[
+
+      ["Handbook",() => go("about:handbook")],
+
+      ["About Netscape",() => go("about:about")]
+
+    ]
+
+  };
+
+}
+
+
+const menubar = $("menubar");
+
+
+function closeMenus() {
+
+  menubar.querySelectorAll(".open").forEach(element => {
+
+    element.classList.remove("open");
+
+  });
+
+}
+
+
+function buildMenus() {
+
+  menubar.innerHTML = "";
+
+  const menus = getMenus();
+
+  for (const name in menus) {
+
+    const item = document.createElement("div");
+
+    item.textContent = name;
+
+    const dropdown = document.createElement("div");
+
+    dropdown.className = "dd";
+
+    menus[name].forEach(entry => {
+
+      if (entry === "-") {
+
+        dropdown.append(document.createElement("hr"));
+
+        return;
+
+      }
+
+      const option = document.createElement("div");
+
+      option.textContent = entry[0];
+
+      option.onclick = event => {
+
+        event.stopPropagation();
+
+        closeMenus();
+
+        entry[1]();
+
+      };
+
+      dropdown.append(option);
+
+    });
+
+    item.append(dropdown);
+
+    item.onclick = event => {
+
+      event.stopPropagation();
+
+      const alreadyOpen = item.classList.contains("open");
+
+      closeMenus();
+
+      if (!alreadyOpen) item.classList.add("open");
+
+    };
+
+    item.onmouseenter = () => {
+
+      if (menubar.querySelector(".open")) {
+
+        closeMenus();
+
+        item.classList.add("open");
+
+      }
+
+    };
+
+    menubar.append(item);
+
+  }
+
+}
+
+
+document.addEventListener("click",closeMenus);
+
+
+/* -------------------------
+   DIRECTORY BUTTONS
+------------------------- */
+
+const directoryButtons = [
+
+  ["What's New?","about:new"],
+
+  ["What's Cool?","about:cool"],
+
+  ["Handbook","about:handbook"],
+
+  ["Net Search","about:search"],
+
+  ["Net Directory","about:tech"],
+
+  ["Bookmarks","about:bookmarks"]
+
+];
+
+
+directoryButtons.forEach(([title,url]) => {
+
+  const button = document.createElement("button");
+
+  button.textContent = title;
+
+  button.onclick = () => go(url);
+
+  $("dir").append(button);
+
+});
+
+
+/* -------------------------
+   START BROWSER
+------------------------- */
+
 buildMenus();
-[["What's New?",'about:new'],["What's Cool?",'about:cool'],['Handbook','about:handbook'],['Net Search','about:search'],['Net Directory','about:tech'],['Bookmarks','about:bookmarks']].forEach(([t,u])=>{
-  const b=document.createElement('button');b.textContent=t;b.onclick=()=>go(u);$('dir').append(b)});
+
 go(HOME);
+
 </script>
+
 </body>
 </html>
